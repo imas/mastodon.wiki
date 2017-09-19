@@ -1,0 +1,22 @@
+api経由でお気に入りタグを操作できます。
+
+一覧取得
++ `GET https://imastodon.net/api/v1/favourite_tags?access_token=????????`
+
+お気に入りタグ登録
++ `POST https://imastodon.net/api/v1/favourite_tags?tag=tagname&visibility=unlisted&access_token=??????????`
+
+お気に入りタグ登録解除
++ `DELETE https://imastodon.net/api/v1/favourite_tags/tagname?access_token=??????????`
+
+----
+
+POST/DELETEの動作の詳細は以下の通りです。各セル1行目が動作、2行目がJSONの戻り値、3行目がHTTPステータスコードです。
+
+--                     | **未登録のタグ** | **登録済みのタグ** 
+--------------- | -------------------- | ---------------------- 
+**POST** | 登録する<br>登録したタグを返す<br>200 OK | 何もしない<br>Conflictしたタグ(登録されているもの)を返す<br>409 Conflict
+**DELETE** | 何もしない<br>{"succeeded": false}<br>404 NotFound | 削除する<br>{"succeeded": true}<br>200 OK 
+
+タグを返すときの形式は以下の例のようになります。
+`{ "id": 5, "name": "imas", "visibility": "unlisted" }`
