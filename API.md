@@ -4,13 +4,13 @@
 api経由でお気に入りタグを操作できます。
 
 一覧取得
-+ `GET https://imastodon.net/api/v1/favourite_tags?access_token=????????`
++ `GET https://imastodon.net/api/v1/favourite_tags?access_token=???`
 
 お気に入りタグ登録
-+ `POST https://imastodon.net/api/v1/favourite_tags?tag=tagname&visibility=unlisted&access_token=??????????`
++ `POST https://imastodon.net/api/v1/favourite_tags?tag=tagname&visibility=unlisted&access_token=???`
 
 お気に入りタグ登録解除
-+ `DELETE https://imastodon.net/api/v1/favourite_tags/tagname?access_token=??????????`
++ `DELETE https://imastodon.net/api/v1/favourite_tags/tagname?access_token=???`
 
 ----
 
