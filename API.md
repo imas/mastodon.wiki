@@ -1,6 +1,9 @@
 独自機能として追加されたAPIについて解説します。
 
-### /api/v1/favourite_tags
+- [favourite_tags](#apiv1favourite_tags)
+- [trend_tags](#apiv1trend_tags)
+
+## /api/v1/favourite_tags
 api経由でお気に入りタグを操作できます。
 
 一覧取得
@@ -12,8 +15,6 @@ api経由でお気に入りタグを操作できます。
 お気に入りタグ登録解除
 + `DELETE https://imastodon.net/api/v1/favourite_tags/tagname?access_token=???`
 
-----
-
 POST/DELETEの動作の詳細は以下の通りです。各セル1行目が動作、2行目がJSONの戻り値、3行目がHTTPステータスコードです。
 
 --                     | **未登録のタグ** | **登録済みのタグ** 
@@ -23,3 +24,20 @@ POST/DELETEの動作の詳細は以下の通りです。各セル1行目が動�
 
 タグを返すときの形式は以下の例のようになります。
 `{ "id": 5, "name": "imas", "visibility": "unlisted" }`
+
+## /api/v1/trend_tags
+api経由でトレンドタグの集計結果を取得できます。
+
++ `GET https://imastodon.net/api/v1/trend_tags`
+
+以下の形式のJSONを返します。
+
+```
+{
+  "updated_at": "2017-12-18T05:25:00Z",        #集計時間
+  "score": {
+    "tagname_hoge": 2.0,        #タグ名とスコア
+    "tagname_fuga": 14.2
+  }
+}
+```
