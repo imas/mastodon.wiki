@@ -42,4 +42,31 @@ api経由でトレンドタグの集計結果を取得できます。
 }
 ```
 
+また、オプションとして history_mode パラメータにtruthyな値(falseや0**以外**のtrueとしてみなされる値; true, 1, "hoge"など)を渡すと、過去2時間分の集計履歴を取得できます。
+
++ `GET https://imastodon.net/api/v1/trend_tags?history_mode=true`
+
+以下の形式のJSONの配列を返します。各要素は**集計時刻の降順**で並んでいます。
+
+```
+[
+{
+  "updated_at": "2017-12-18T05:15:00Z",        #集計時間
+  "score": {
+    "tagname_hoge": 4.0,        #タグ名とスコア
+    "tagname_fuga": 10.7
+  }
+},
+{
+  "updated_at": "2017-12-18T05:05:00Z",        #集計時間
+  "score": {
+    "tagname_hoge": 8.0,        #タグ名とスコア
+    "tagname_fuga": 16.1,
+    "tagname_piyo": 0.65
+  }
+},
+...
+]
+```
+
 更新は、毎時10n+5分(n=0,1,…,5)に行われます。
