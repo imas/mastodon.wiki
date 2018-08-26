@@ -26,7 +26,7 @@ POST/DELETEの動作の詳細は以下の通りです。各セル1行目が動�
 `{ "id": 5, "name": "imas", "visibility": "unlisted" }`
 
 ## /api/v1/trend_tags
-api経由でトレンドタグの集計結果を取得できます。
+api経由で直近のトレンドタグの集計結果を取得できます。
 
 + `GET https://imastodon.net/api/v1/trend_tags`
 
@@ -42,7 +42,7 @@ api経由でトレンドタグの集計結果を取得できます。
 }
 ```
 
-また、オプションとして history_mode パラメータにtruthyな値(falseや0**以外**のtrueとしてみなされる値; true, 1, "hoge"など)を渡すと、過去2時間分の集計履歴を取得できます。
+また、オプションとして history_mode パラメータにtruthyな値(falseや0**以外**のtrueとしてみなされる値; true, 1, "hoge"など)を渡すと、過去2時間分の集計履歴を取得できます。history_modeがオンの時は現在のトレンドスコアは返しません。
 
 + `GET https://imastodon.net/api/v1/trend_tags?history_mode=true`
 
